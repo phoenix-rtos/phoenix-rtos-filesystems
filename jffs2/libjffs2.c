@@ -924,7 +924,7 @@ static ssize_t libjffs2_read(void *info, oid_t *oid, off_t offs, void *data, siz
 }
 
 
-static int libjffs2_prepareWrite(struct inode *inode, loff_t offs, size_t len)
+static int libjffs2_prepareWrite(struct inode *inode, loff_t offs)
 {
 	struct jffs2_inode_info *f = JFFS2_INODE_INFO(inode);
 	struct jffs2_sb_info *c = JFFS2_SB_INFO(inode->i_sb);
@@ -933,10 +933,10 @@ static int libjffs2_prepareWrite(struct inode *inode, loff_t offs, size_t len)
 	uint32_t alloc_len;
 	int ret;
 
-	if (len > inode->i_size) {
+	if (offs > inode->i_size) {
 
-		jffs2_dbg(1, "Writing new hole frag 0x%x-0x%zx between current EOF and new page\n",
-				(unsigned int)inode->i_size, len);
+		jffs2_dbg(1, "Writing new hole frag 0x%x-0x%x between current EOF and the write offset\n",
+				(unsigned int)inode->i_size, (unsigned int)offs);
 
 		ret = jffs2_reserve_space(c, sizeof(ri), &alloc_len,
 			ALLOC_NORMAL, JFFS2_SUMMARY_INODE_SIZE);
@@ -956,10 +956,10 @@ static int libjffs2_prepareWrite(struct inode *inode, loff_t offs, size_t len)
 		ri.mode = cpu_to_jemode(inode->i_mode);
 		ri.uid = cpu_to_je16(i_uid_read(inode));
 		ri.gid = cpu_to_je16(i_gid_read(inode));
-		ri.isize = cpu_to_je32(max((uint32_t)inode->i_size, len));
+		ri.isize = cpu_to_je32((uint32_t)offs);
 		ri.atime = ri.ctime = ri.mtime = cpu_to_je32(get_seconds());
 		ri.offset = cpu_to_je32(inode->i_size);
-		ri.dsize = cpu_to_je32(len - inode->i_size);
+		ri.dsize = cpu_to_je32((uint32_t)offs - (uint32_t)inode->i_size);
 		ri.csize = cpu_to_je32(0);
 		ri.compr = JFFS2_COMPR_ZERO;
 		ri.node_crc = cpu_to_je32(crc32(0, &ri, sizeof(ri) - 8));
@@ -993,7 +993,7 @@ static int libjffs2_prepareWrite(struct inode *inode, loff_t offs, size_t len)
 			return ret;
 		}
 		jffs2_complete_reservation(c);
-		inode->i_size = len;
+		inode->i_size = offs;
 		mutex_unlock(&f->sem);
 	}
 
@@ -1071,7 +1071,7 @@ static ssize_t libjffs2_write(void *info, oid_t *oid, off_t *offs, const void *d
 		return -ENOMEM;
 	}
 
-	if ((ret = libjffs2_prepareWrite(inode, *offs, len))) {
+	if ((ret = libjffs2_prepareWrite(inode, *offs))) {
 		jffs2_free_raw_inode(ri);
 		inode_unlock(inode);
 		iput(inode);
