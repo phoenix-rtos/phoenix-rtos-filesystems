@@ -43,6 +43,7 @@ static int object_cmp(rbnode_t *n1, rbnode_t *n2)
 
 static void _object_destroy(jffs2_objects_t *jffs2_objects, jffs2_object_t *o)
 {
+	list_del(&o->list);
 	lib_rbRemove(&jffs2_objects->tree, &o->node);
 	jffs2_objects->cnt--;
 	free(o->inode->i_mapping);
