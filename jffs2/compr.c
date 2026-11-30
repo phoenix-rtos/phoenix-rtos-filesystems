@@ -8,6 +8,8 @@
  *
  * Created by Arjan van de Ven <arjan@infradead.org>
  *
+ * Modified for Phoenix-RTOS by Phoenix Systems, 2017, 2018.
+ *
  * For licensing information, see the file 'LICENCE' in this directory.
  *
  */

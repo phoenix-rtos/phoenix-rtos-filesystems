@@ -5,6 +5,8 @@
  *
  * Created by KaiGai Kohei <kaigai@ak.jp.nec.com>
  *
+ * Modified for Phoenix-RTOS by Phoenix Systems, 2017, 2018.
+ *
  * For licensing information, see the file 'LICENCE' in this directory.
  *
  */

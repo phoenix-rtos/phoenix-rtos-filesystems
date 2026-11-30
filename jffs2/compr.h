@@ -5,6 +5,8 @@
  *		      University of Szeged, Hungary
  * Copyright © 2004-2010 David Woodhouse <dwmw2@infradead.org>
  *
+ * Modified for Phoenix-RTOS by Phoenix Systems, 2017, 2018, 2019.
+ *
  * For licensing information, see the file 'LICENCE' in this directory.
  *
  */

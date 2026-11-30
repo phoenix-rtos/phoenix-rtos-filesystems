@@ -6,6 +6,8 @@
  *		     Patrik Kluba <pajko@halom.u-szeged.hu>,
  *		     University of Szeged, Hungary
  *
+ * Modified for Phoenix-RTOS by Phoenix Systems, 2017, 2018, 2023.
+ *
  * For licensing information, see the file 'LICENCE' in this directory.
  *
  */
