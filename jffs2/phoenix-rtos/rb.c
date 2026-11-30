@@ -5,8 +5,8 @@
  *
  * Jffs2 FileSystem - system specific information.
  *
- * Copyright 2018 Phoenix Systems
- * Author: Kamil Amanowicz
+ * Copyright 2018, 2026 Phoenix Systems
+ * Author: Kamil Amanowicz, Adam Greloch
  *
  * This file is part of Phoenix-RTOS.
  *
@@ -54,76 +54,70 @@ void rb_insert_color(struct rb_node *rb_node, struct rb_root *rb_root)
 }
 
 
-static inline void rb_set_parent(struct rb_node *node, struct rb_node *parent)
+void rb_replace_node(struct rb_node *victim, struct rb_node *new, struct rb_root *root)
 {
-	node->n.parent = &parent->n;
-}
+	rbnode_t *old = &victim->n;
+	rbnode_t *repl = &new->n;
 
-/* functions below are taken from Linux kernel */
-void rb_replace_node(struct rb_node *victim, struct rb_node *new,
-		     struct rb_root *root)
-{
-	struct rb_node *parent = rb_parent(victim);
+	*repl = *old;
 
-	/* Copy the pointers/colour from the victim to the replacement */
-	*new = *victim;
-
-	/* Set the surrounding nodes to point to the replacement */
-	if (rb_left(victim)) {
-		rb_left(victim)->n.parent = &new->n;
-		rb_set_parent(victim->rb_left, new);
-	}
-	if (rb_right(victim)) {
-		rb_right(victim)->n.parent = &new->n;
-		rb_set_parent(victim->rb_right, new);
+	if (old->left != NULL) {
+		old->left->parent = repl;
 	}
 
-	if (parent) {
-		if (parent->rb_left == victim)
-			parent->rb_left = new;
-		else
-			parent->rb_right = new;
-	} else
-		root->rb_node = new;
+	if (old->right != NULL) {
+		old->right->parent = repl;
+	}
+
+	if (old->parent == NULL) {
+		root->t.root = repl;
+	}
+	else if (old->parent->left == old) {
+		old->parent->left = repl;
+	}
+	else {
+		old->parent->right = repl;
+	}
 }
 
 
-static struct rb_node *rb_left_deepest_node(const struct rb_node *node)
+static rbnode_t *rb_postorderFirst(rbnode_t *node)
 {
-	for (;;) {
-		if (rb_left(node))
-			node = rb_left(node);
-		else if (rb_right(node))
-			node = rb_right(node);
-		else
-			return (struct rb_node *)node;
+	while ((node->left != NULL) || (node->right != NULL)) {
+		node = (node->left != NULL) ? node->left : node->right;
 	}
+
+	return node;
 }
 
 
 struct rb_node *rb_next_postorder(const struct rb_node *node)
 {
-	const struct rb_node *parent;
-	if (!node)
-		return NULL;
-	parent = rb_parent(node);
+	rbnode_t *parent;
 
-	/* If we're sitting on node, we've already seen our children */
-	if (parent && node == rb_left(parent) && rb_right(parent)) {
-		/* If we are the parent's left node, go to the parent's right
-		 * node then all the way down to the left */
-		return rb_left_deepest_node(rb_right(parent));
-	} else
-		/* Otherwise we are the parent's right node, and the parent
-		 * should be next */
-		return (struct rb_node *)parent;
+	if (node == NULL) {
+		return NULL;
+	}
+
+	parent = node->n.parent;
+	if (parent == NULL) {
+		return NULL;
+	}
+
+	/* Both subtrees of parent have to be visited before the parent itself */
+	if ((parent->left == &node->n) && (parent->right != NULL)) {
+		return container_of(rb_postorderFirst(parent->right), struct rb_node, n);
+	}
+
+	return container_of(parent, struct rb_node, n);
 }
 
 
 struct rb_node *rb_first_postorder(const struct rb_root *root)
 {
-	if (root->rb_node == NULL)
+	if (root->t.root == NULL) {
 		return NULL;
+	}
 
-	return rb_left_deepest_node(root->rb_node);
+	return container_of(rb_postorderFirst(root->t.root), struct rb_node, n);
 }
