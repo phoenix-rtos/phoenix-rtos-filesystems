@@ -7,6 +7,8 @@
  *		     University of Szeged, Hungary
  *	       2006  KaiGai Kohei <kaigai@ak.jp.nec.com>
  *
+ * Modified for Phoenix-RTOS by Phoenix Systems, 2017, 2018, 2019, 2026.
+ *
  * For licensing information, see the file 'LICENCE' in this directory.
  *
  */
