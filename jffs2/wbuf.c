@@ -7,6 +7,8 @@
  * Created by David Woodhouse <dwmw2@infradead.org>
  * Modified debugged and enhanced by Thomas Gleixner <tglx@linutronix.de>
  *
+ * Modified for Phoenix-RTOS by Phoenix Systems, 2017, 2018, 2019.
+ *
  * For licensing information, see the file 'LICENCE' in this directory.
  *
  */
