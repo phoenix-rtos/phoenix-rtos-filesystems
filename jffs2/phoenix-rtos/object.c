@@ -154,9 +154,13 @@ void object_put(void *part, unsigned int id)
 	if ((o = lib_treeof(jffs2_object_t, node, lib_rbFind(&jffs2_objects->tree, &t.node))) != NULL) {
 		mutexLock(o->inode->i_lock);
 
-		if (o->inode->i_count > 0) {
-			o->inode->i_count--;
+		if (o->inode->i_count == 0) {
+			mutexUnlock(o->inode->i_lock);
+			mutexUnlock(jffs2_objects->lock);
+			return;
 		}
+
+		o->inode->i_count--;
 
 		/* The inode has no in-memory references */
 		if (o->inode->i_count == 0) {
