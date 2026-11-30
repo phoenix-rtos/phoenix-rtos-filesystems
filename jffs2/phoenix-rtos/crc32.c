@@ -18,17 +18,24 @@
 
 #ifdef JFFS2_CRC32_BITWISE
 
-/* No lookup tables (8 KiB), about 10 times slower */
+/* CRC of every 4-bit value for the reflected polynomial 0xedb88320 */
+static const uint32_t crc32_nibble[16] = {
+	0x00000000U, 0x1db71064U, 0x3b6e20c8U, 0x26d930acU,
+	0x76dc4190U, 0x6b6b51f4U, 0x4db26158U, 0x5005713cU,
+	0xedb88320U, 0xf00f9344U, 0xd6d6a3e8U, 0xcb61b38cU,
+	0x9b64c2b0U, 0x86d3d2d4U, 0xa00ae278U, 0xbdbdf21cU
+};
+
+
 uint32_t crc32(uint32_t crc, void *p, size_t len)
 {
-	int i;
-	const uint8_t *buf = p;
+	const uint8_t *data = p;
+	size_t i;
 
-	while (len-- > 0) {
-		crc ^= *buf++;
-		for (i = 0; i < 8; i++) {
-			crc = (crc >> 1) ^ (((crc & 1) != 0) ? 0xedb88320 : 0);
-		}
+	for (i = 0; i < len; i++) {
+		crc ^= data[i];
+		crc = (crc >> 4) ^ crc32_nibble[crc & 0xfU];
+		crc = (crc >> 4) ^ crc32_nibble[crc & 0xfU];
 	}
 
 	return crc;
