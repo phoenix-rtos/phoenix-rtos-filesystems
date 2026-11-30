@@ -5,8 +5,8 @@
  *
  * Jffs2 FileSystem - system specific information.
  *
- * Copyright 2018 Phoenix Systems
- * Author: Kamil Amanowicz
+ * Copyright 2018, 2026 Phoenix Systems
+ * Author: Kamil Amanowicz, Adam Greloch
  *
  * This file is part of Phoenix-RTOS.
  *
@@ -111,7 +111,7 @@ extern unsigned int dirty_writeback_interval; /* centiseconds */
 } while (0)
 
 #define WARN_ON(condition) do { } while (0)
-#define BUILD_BUG_ON(condition) ((void)sizeof(char[1 - 2*!!(condition)]))
+#define BUILD_BUG_ON(condition) _Static_assert(!(condition), "BUILD_BUG_ON(" #condition ")")
 
 #define JFFS2_INODE_INFO(i) (container_of(i, struct jffs2_inode_info, vfs_inode))
 #define OFNI_EDONI_2SFFJ(f)  (&(f)->vfs_inode)
@@ -178,10 +178,6 @@ bool freezing(struct task_struct *p);
 
 bool try_to_freeze(void);
 
-
-#define _NSIG		64
-#define _NSIG_BPW	sizeof(long) * 8
-#define _NSIG_WORDS	(_NSIG / _NSIG_BPW)
 
 #define sigmask(sig)	(1UL << ((sig) - 1))
 
@@ -368,8 +364,6 @@ unsigned long get_seconds(void);
 
 #define os_to_jffs2_mode(x) (x)
 #define jffs2_to_os_mode(x) (x)
-
-#define uninitialized_var(x) x = *(&(x))
 
 #define min_t(type, x, y) ({ \
 	(type)x > (type) y ? (type)y : (type)x; })
