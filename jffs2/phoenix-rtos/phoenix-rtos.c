@@ -181,6 +181,7 @@ void kernel_signal_stop(void)
 
 void siginitset(sigset_t *set, unsigned long mask)
 {
+	*set = (sigset_t)mask;
 }
 
 void *kmalloc(int len, int flag)
