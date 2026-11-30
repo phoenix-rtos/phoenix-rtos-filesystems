@@ -31,8 +31,7 @@
 
 #include <mtd/mtd.h>
 
-#include "linux/list.h"
-
+#include "phoenix-rtos/list.h"
 #include "phoenix-rtos/types.h"
 #include "phoenix-rtos/kernel.h"
 #include "phoenix-rtos/completion.h"
