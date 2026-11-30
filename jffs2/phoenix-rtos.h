@@ -178,8 +178,7 @@ bool freezing(struct task_struct *p);
 
 bool try_to_freeze(void);
 
-
-#define sigmask(sig)	(1UL << ((sig) - 1))
+#define sigmask(sig) (1UL << (sig))
 
 int kernel_dequeue_signal(siginfo_t *info);
 
