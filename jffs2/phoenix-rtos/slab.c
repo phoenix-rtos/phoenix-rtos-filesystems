@@ -5,8 +5,8 @@
  *
  * Jffs2 FileSystem - system specific information.
  *
- * Copyright 2018 Phoenix Systems
- * Author: Kamil Amanowicz
+ * Copyright 2018, 2026 Phoenix Systems
+ * Author: Kamil Amanowicz, Adam Greloch
  *
  * This file is part of Phoenix-RTOS.
  *
@@ -18,47 +18,52 @@
 #include "slab.h"
 
 
-struct kmem_cache *kmem_cache_create(const char *name, size_t size,
-			size_t align, slab_flags_t flags,
-			void (*ctor)(void *))
+struct kmem_cache *kmem_cache_create(const char *name, size_t size, size_t align, slab_flags_t flags, void (*ctor)(void *))
 {
-	struct kmem_cache *kmem_cache = malloc(sizeof(struct kmem_cache));
+	struct kmem_cache *cache = malloc(sizeof(struct kmem_cache));
 
-	kmem_cache->object_size = size;
-	kmem_cache->align = align;
+	(void)name;
+	(void)align;
+	(void)flags;
 
-	if (align)
-		kmem_cache->size = (size + align - 1) & (align - 1);
-	else
-		kmem_cache->size = size;
+	if (cache == NULL) {
+		return NULL;
+	}
 
-	kmem_cache->flags = flags;
-	kmem_cache->refcount = 1;
-	kmem_cache->ctor = ctor;
+	cache->size = size;
+	cache->ctor = ctor;
 
-	return kmem_cache;
+	return cache;
 }
 
 
-void kmem_cache_destroy(struct kmem_cache *kmem_cache)
+void kmem_cache_destroy(struct kmem_cache *cache)
 {
-	free(kmem_cache);
+	free(cache);
 }
 
 
-void kmem_cache_free(struct kmem_cache *kmem_cache, void *ptr)
+void kmem_cache_free(struct kmem_cache *cache, void *obj)
 {
-	free(ptr);
+	(void)cache;
+
+	free(obj);
 }
 
 
-void *kmem_cache_alloc(struct kmem_cache *kmem_cache, gfp_t flags)
+void *kmem_cache_alloc(struct kmem_cache *cache, gfp_t flags)
 {
-	void *object = malloc(kmem_cache->size);
-	memset(object, 0, kmem_cache->size);
+	void *obj = calloc(1, cache->size);
 
-	if (kmem_cache->ctor != NULL)
-		kmem_cache->ctor(object);
+	(void)flags;
 
-	return object;
+	if (obj == NULL) {
+		return NULL;
+	}
+
+	if (cache->ctor != NULL) {
+		cache->ctor(obj);
+	}
+
+	return obj;
 }
