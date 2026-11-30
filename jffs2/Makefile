@@ -13,7 +13,7 @@ LOCAL_CFLAGS := -Wno-pointer-sign -Wno-discarded-qualifiers -Wno-unused-value -W
 # enable desired functions: NAND writebuffer and summary nodes
 LOCAL_CFLAGS += -DCONFIG_JFFS2_CMODE_NONE -DCONFIG_JFFS2_FS_WRITEBUFFER -DCONFIG_JFFS2_SUMMARY
 
-# compute CRC32 bit by bit instead of with 8 KiB of lookup tables (for targets short of memory)
+# compute CRC32 with a 64 B nibble table instead of 8 KiB of slicing-by-8 tables (for targets short of memory)
 ifeq ($(JFFS2_CRC32_BITWISE), 1)
   LOCAL_CFLAGS += -DJFFS2_CRC32_BITWISE
 endif
