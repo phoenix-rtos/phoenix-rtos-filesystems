@@ -5,8 +5,8 @@
  *
  * Jffs2 FileSystem - system specific information.
  *
- * Copyright 2018 Phoenix Systems
- * Author: Kamil Amanowicz
+ * Copyright 2018, 2026 Phoenix Systems
+ * Author: Kamil Amanowicz, Adam Greloch
  *
  * This file is part of Phoenix-RTOS.
  *
@@ -243,16 +243,19 @@ void kunmap(struct page *page)
 //	free(page->virtual);
 }
 
-/* taken form Linux kernel */
-unsigned int full_name_hash(void *salt, const char * name, unsigned int len)
+/* 32-bit FNV-1a, salt is ignored. */
+unsigned int full_name_hash(void *salt, const char *name, unsigned int len)
 {
-	unsigned hash = 0;
-	unsigned long c;
+	uint32_t hash = 0x811c9dc5U;
+	unsigned int i;
 
-	while (len--) {
-		c = *name++;
-		hash = (hash + (c << 4) + (c >> 4)) * 11;
+	(void)salt;
+
+	for (i = 0; i < len; i++) {
+		hash ^= (uint8_t)name[i];
+		hash *= 0x01000193U;
 	}
+
 	return hash;
 }
 
