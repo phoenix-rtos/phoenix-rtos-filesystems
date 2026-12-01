@@ -5,8 +5,8 @@
  *
  * Jffs2 FileSystem - system specific information.
  *
- * Copyright 2018 Phoenix Systems
- * Author: Kamil Amanowicz
+ * Copyright 2018, 2026 Phoenix Systems
+ * Author: Kamil Amanowicz, Adam Greloch
  *
  * This file is part of Phoenix-RTOS.
  *
@@ -112,160 +112,111 @@ void iput(struct inode *inode)
 	object_put(inode->i_sb->s_part, inode->i_ino);
 }
 
-/* form linux kernel */
-static int bad_file_open(struct inode *inode, struct file *filp)
+
+static int badInode_open(struct inode *inode, struct file *file)
 {
+	(void)inode;
+	(void)file;
 	return -EIO;
 }
 
 
-static const struct file_operations bad_file_ops =
+static int badInode_readdir(struct file *file, struct dir_context *ctx)
 {
-		.open			= bad_file_open,
+	(void)file;
+	(void)ctx;
+	return -EIO;
+}
+
+
+static struct dentry *badInode_lookup(struct inode *dir, struct dentry *dentry, unsigned int flags)
+{
+	(void)dir;
+	(void)dentry;
+	(void)flags;
+	return ERR_PTR(-EIO);
+}
+
+
+static int badInode_create(struct inode *dir, struct dentry *dentry, umode_t mode, bool excl)
+{
+	(void)dir;
+	(void)dentry;
+	(void)mode;
+	(void)excl;
+	return -EIO;
+}
+
+
+static int badInode_link(struct dentry *old, struct inode *dir, struct dentry *dentry)
+{
+	(void)old;
+	(void)dir;
+	(void)dentry;
+	return -EIO;
+}
+
+
+static int badInode_remove(struct inode *dir, struct dentry *dentry)
+{
+	(void)dir;
+	(void)dentry;
+	return -EIO;
+}
+
+
+static int badInode_symlink(struct inode *dir, struct dentry *dentry, const char *target)
+{
+	(void)dir;
+	(void)dentry;
+	(void)target;
+	return -EIO;
+}
+
+
+static int badInode_mkdir(struct inode *dir, struct dentry *dentry, umode_t mode)
+{
+	(void)dir;
+	(void)dentry;
+	(void)mode;
+	return -EIO;
+}
+
+
+static int badInode_mknod(struct inode *dir, struct dentry *dentry, umode_t mode, dev_t rdev)
+{
+	(void)dir;
+	(void)dentry;
+	(void)mode;
+	(void)rdev;
+	return -EIO;
+}
+
+
+static int badInode_setattr(struct dentry *dentry, struct iattr *attr)
+{
+	(void)dentry;
+	(void)attr;
+	return -EIO;
+}
+
+
+static const struct file_operations badInode_fops = {
+	.open = badInode_open,
+	.iterate_shared = badInode_readdir,
 };
 
 
-static int bad_inode_create (struct inode *dir, struct dentry *dentry,
-		umode_t mode, bool excl)
-{
-	return -EIO;
-}
-
-static struct dentry *bad_inode_lookup(struct inode *dir,
-			struct dentry *dentry, unsigned int flags)
-{
-	return ERR_PTR(-EIO);
-}
-
-static int bad_inode_link (struct dentry *old_dentry, struct inode *dir,
-		struct dentry *dentry)
-{
-	return -EIO;
-}
-
-static int bad_inode_unlink(struct inode *dir, struct dentry *dentry)
-{
-	return -EIO;
-}
-
-static int bad_inode_symlink (struct inode *dir, struct dentry *dentry,
-		const char *symname)
-{
-	return -EIO;
-}
-
-static int bad_inode_mkdir(struct inode *dir, struct dentry *dentry,
-			umode_t mode)
-{
-	return -EIO;
-}
-
-static int bad_inode_rmdir (struct inode *dir, struct dentry *dentry)
-{
-	return -EIO;
-}
-
-static int bad_inode_mknod (struct inode *dir, struct dentry *dentry,
-			umode_t mode, dev_t rdev)
-{
-	return -EIO;
-}
-
-static int bad_inode_rename2(struct inode *old_dir, struct dentry *old_dentry,
-			     struct inode *new_dir, struct dentry *new_dentry,
-			     unsigned int flags)
-{
-	return -EIO;
-}
-
-static int bad_inode_readlink(struct dentry *dentry, char __user *buffer,
-		int buflen)
-{
-	return -EIO;
-}
-
-static int bad_inode_permission(struct inode *inode, int mask)
-{
-	return -EIO;
-}
-
-static int bad_inode_getattr(const struct path *path, struct kstat *stat,
-			     uint32_t request_mask, unsigned int query_flags)
-{
-	return -EIO;
-}
-
-static int bad_inode_setattr(struct dentry *direntry, struct iattr *attrs)
-{
-	return -EIO;
-}
-
-static ssize_t bad_inode_listxattr(struct dentry *dentry, char *buffer,
-			size_t buffer_size)
-{
-	return -EIO;
-}
-
-static const char *bad_inode_get_link(struct dentry *dentry,
-				      struct inode *inode,
-				      struct delayed_call *done)
-{
-	return ERR_PTR(-EIO);
-}
-
-static struct posix_acl *bad_inode_get_acl(struct inode *inode, int type)
-{
-	return ERR_PTR(-EIO);
-}
-
-
-static int bad_inode_update_time(struct inode *inode, struct timespec *time,
-				 int flags)
-{
-	return -EIO;
-}
-
-static int bad_inode_atomic_open(struct inode *inode, struct dentry *dentry,
-				 struct file *file, unsigned int open_flag,
-				 umode_t create_mode, int *opened)
-{
-	return -EIO;
-}
-
-static int bad_inode_tmpfile(struct inode *inode, struct dentry *dentry,
-			     umode_t mode)
-{
-	return -EIO;
-}
-
-static int bad_inode_set_acl(struct inode *inode, struct posix_acl *acl,
-			     int type)
-{
-	return -EIO;
-}
-
-static const struct inode_operations bad_inode_ops =
-{
-	.create		= bad_inode_create,
-	.lookup		= bad_inode_lookup,
-	.link		= bad_inode_link,
-	.unlink		= bad_inode_unlink,
-	.symlink	= bad_inode_symlink,
-	.mkdir		= bad_inode_mkdir,
-	.rmdir		= bad_inode_rmdir,
-	.mknod		= bad_inode_mknod,
-	.rename		= bad_inode_rename2,
-	.readlink	= bad_inode_readlink,
-	.permission	= bad_inode_permission,
-	.getattr	= bad_inode_getattr,
-	.setattr	= bad_inode_setattr,
-	.listxattr	= bad_inode_listxattr,
-	.get_link	= bad_inode_get_link,
-	.get_acl	= bad_inode_get_acl,
-	.update_time	= bad_inode_update_time,
-	.atomic_open	= bad_inode_atomic_open,
-	.tmpfile	= bad_inode_tmpfile,
-	.set_acl	= bad_inode_set_acl,
+static const struct inode_operations badInode_iops = {
+	.lookup = badInode_lookup,
+	.create = badInode_create,
+	.link = badInode_link,
+	.unlink = badInode_remove,
+	.symlink = badInode_symlink,
+	.mkdir = badInode_mkdir,
+	.rmdir = badInode_remove,
+	.mknod = badInode_mknod,
+	.setattr = badInode_setattr,
 };
 
 void clear_inode(struct inode *inode)
@@ -276,7 +227,7 @@ void clear_inode(struct inode *inode)
 
 bool is_bad_inode(struct inode *inode)
 {
-	return (inode->i_op == &bad_inode_ops);
+	return (inode->i_op == &badInode_iops);
 }
 
 /* -------------- */
@@ -311,8 +262,8 @@ void make_bad_inode(struct inode *inode)
 	inode->i_mode = S_IFREG;
 	inode->i_atime = inode->i_mtime = inode->i_ctime =
 					current_time(inode);
-	inode->i_op = &bad_inode_ops;
-	inode->i_fop = &bad_file_ops;
+	inode->i_op = &badInode_iops;
+	inode->i_fop = &badInode_fops;
 }
 
 

@@ -43,6 +43,7 @@ static int object_cmp(rbnode_t *n1, rbnode_t *n2)
 
 static void _object_destroy(jffs2_objects_t *jffs2_objects, jffs2_object_t *o)
 {
+	list_del(&o->list);
 	lib_rbRemove(&jffs2_objects->tree, &o->node);
 	jffs2_objects->cnt--;
 	free(o->inode->i_mapping);
@@ -154,9 +155,13 @@ void object_put(void *part, unsigned int id)
 	if ((o = lib_treeof(jffs2_object_t, node, lib_rbFind(&jffs2_objects->tree, &t.node))) != NULL) {
 		mutexLock(o->inode->i_lock);
 
-		if (o->inode->i_count > 0) {
-			o->inode->i_count--;
+		if (o->inode->i_count == 0) {
+			mutexUnlock(o->inode->i_lock);
+			mutexUnlock(jffs2_objects->lock);
+			return;
 		}
+
+		o->inode->i_count--;
 
 		/* The inode has no in-memory references */
 		if (o->inode->i_count == 0) {
