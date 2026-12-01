@@ -348,15 +348,13 @@ static inline gid_t i_gid_read(const struct inode *inode)
 
 static inline void i_uid_write(struct inode *inode, uid_t uid)
 {
-	(void)inode;
-	(void)uid;
+	inode->i_uid.val = uid;
 }
 
 
 static inline void i_gid_write(struct inode *inode, gid_t gid)
 {
-	(void)inode;
-	(void)gid;
+	inode->i_gid.val = gid;
 }
 
 
