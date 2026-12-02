@@ -1,0 +1,188 @@
+{
+	"bomFormat": "CycloneDX",
+	"specVersion": "1.6",
+	"version": 1,
+	"metadata": {
+		"component": {
+			"type": "library",
+			"name": "libjffs2",
+			"description": "JFFS2 filesystem for Phoenix-RTOS"
+		}
+	},
+	"components": [
+		{
+			"type": "library",
+			"bom-ref": "linux-jffs2",
+			"name": "linux-jffs2",
+			"version": "4.16-rc7",
+			"description": "JFFS2 filesystem from the Linux kernel",
+			"supplier": {
+				"name": "Linux kernel (Red Hat, David Woodhouse)",
+				"url": [
+					"https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git"
+				]
+			},
+			"licenses": [
+				{
+					"expression": "GPL-2.0-or-later WITH eCos-exception-2.0"
+				}
+			],
+			"purl": "pkg:github/torvalds/linux@3eb2ce825ea1ad89d20f7a3b5780df850e4be274",
+			"pedigree": {
+				"ancestors": [
+					{
+						"type": "library",
+						"name": "linux",
+						"version": "4.16-rc7",
+						"purl": "pkg:github/torvalds/linux@3eb2ce825ea1ad89d20f7a3b5780df850e4be274"
+					}
+				],
+				"patches": [
+					{
+						"type": "backport",
+						"diff": {
+							"url": "https://git.kernel.org/torvalds/c/19646447ad3a"
+						},
+						"resolves": [
+							{
+								"type": "defect",
+								"name": "jffs2: fix use after free in jffs2_sum_write_data()"
+							}
+						]
+					},
+					{
+						"type": "backport",
+						"diff": {
+							"url": "https://git.kernel.org/torvalds/c/c14adb1cf70a"
+						},
+						"resolves": [
+							{
+								"type": "defect",
+								"name": "jffs2: fix memory leak in jffs2_do_fill_super"
+							}
+						]
+					},
+					{
+						"type": "backport",
+						"diff": {
+							"url": "https://git.kernel.org/torvalds/c/d051cef784de"
+						},
+						"resolves": [
+							{
+								"type": "defect",
+								"name": "jffs2: fix memory leak in jffs2_do_mount_fs"
+							}
+						]
+					},
+					{
+						"type": "backport",
+						"diff": {
+							"url": "https://git.kernel.org/torvalds/c/9cdd3128874f"
+						},
+						"resolves": [
+							{
+								"type": "defect",
+								"name": "jffs2: fix memory leak in jffs2_scan_medium"
+							}
+						]
+					},
+					{
+						"type": "backport",
+						"diff": {
+							"url": "https://git.kernel.org/torvalds/c/6a379f67454a"
+						},
+						"resolves": [
+							{
+								"type": "defect",
+								"name": "jffs2: Fix memory leak in jffs2_scan_eraseblock() error path"
+							}
+						]
+					},
+					{
+						"type": "backport",
+						"diff": {
+							"url": "https://git.kernel.org/torvalds/c/960b9a8a7676"
+						},
+						"resolves": [
+							{
+								"type": "defect",
+								"name": "jffs2: Fix kasan slab-out-of-bounds problem"
+							}
+						]
+					},
+					{
+						"type": "backport",
+						"diff": {
+							"url": "https://git.kernel.org/torvalds/c/ec9e6f22bce4"
+						},
+						"resolves": [
+							{
+								"type": "defect",
+								"name": "jffs2: check that raw node were preallocated before writing summary"
+							}
+						]
+					},
+					{
+						"type": "backport",
+						"diff": {
+							"url": "https://git.kernel.org/torvalds/c/2b6d96503255"
+						},
+						"resolves": [
+							{
+								"type": "defect",
+								"name": "jffs2: check jffs2_prealloc_raw_node_refs() result in few other places"
+							}
+						]
+					},
+					{
+						"type": "backport",
+						"diff": {
+							"url": "https://git.kernel.org/torvalds/c/a68005a36dc3"
+						},
+						"resolves": [
+							{
+								"type": "defect",
+								"name": "jffs2: fix jffs2 mounting failure"
+							}
+						]
+					},
+					{
+						"type": "backport",
+						"diff": {
+							"url": "https://git.kernel.org/torvalds/c/798b7347e4f2"
+						},
+						"resolves": [
+							{
+								"type": "defect",
+								"name": "jffs2: fix UAF problem"
+							}
+						]
+					},
+					{
+						"type": "backport",
+						"diff": {
+							"url": "https://git.kernel.org/torvalds/c/9afc9a8a4909"
+						},
+						"resolves": [
+							{
+								"type": "defect",
+								"name": "jffs2: Fix GC exit abnormally"
+							}
+						]
+					}
+				],
+				"notes": "Linux 4.16-rc7 fs/jffs2 ported to Phoenix-RTOS (glue in phoenix-rtos/ and libjffs2.c), with backporrted upstream fixes."
+			},
+			"properties": [
+				{
+					"name": "source",
+					"value": "modified fs/jffs2"
+				},
+				{
+					"name": "note",
+					"value": "CPE omitted, as it would match every Linux kernel advisory."
+				}
+			]
+		}
+	]
+}

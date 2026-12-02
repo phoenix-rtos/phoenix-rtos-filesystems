@@ -6,6 +6,8 @@
 
 NAME := libjffs2
 LOCAL_HEADERS_DIR := include
+LICENSE := BSD-3-Clause AND GPL-2.0-or-later WITH eCos-exception-2.0
+LOCAL_SBOM := sbom.json
 
 # disable some warnings for jffs2 code
 LOCAL_CFLAGS := -Wno-pointer-sign -Wno-discarded-qualifiers -Wno-unused-value -Wno-strict-prototypes
