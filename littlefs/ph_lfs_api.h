@@ -46,6 +46,10 @@ ssize_t ph_lfs_read(lfs_t *lfs, id_t phId, size_t offs, void *data, size_t len);
 int ph_lfs_sync(lfs_t *lfs, id_t phId);
 
 
+/* Syncs all open files */
+int ph_lfs_syncAll(lfs_t *lfs);
+
+
 int ph_lfs_truncate(lfs_t *lfs, id_t phId, size_t size);
 
 

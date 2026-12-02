@@ -325,6 +325,17 @@ static int liblfs_sync(void *info, oid_t *oid)
 }
 
 
+static int liblfs_syncfs(void *info)
+{
+	TRACE_CALLS(puts(__FUNCTION__));
+	lfs_t *lfs = (lfs_t *)info;
+	(void)mutexLock(lfs->ph.mutex);
+	int ret = ph_lfs_syncAll(lfs);
+	(void)mutexUnlock(lfs->ph.mutex);
+	return ret;
+}
+
+
 static int liblfs_devctl(void *info, oid_t *oid, const void *i, void *o)
 {
 	int ret;
@@ -664,6 +675,7 @@ const static storage_fsops_t fsOps = {
 	.readdir = liblfs_readdir,
 	.statfs = liblfs_statfs,
 	.sync = liblfs_sync,
+	.syncfs = liblfs_syncfs,
 };
 
 

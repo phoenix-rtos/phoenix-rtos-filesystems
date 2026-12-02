@@ -1287,6 +1287,31 @@ int ph_lfs_sync(lfs_t *lfs, id_t phId)
 }
 
 
+int ph_lfs_syncAll(lfs_t *lfs)
+{
+	ph_lfs_lru_t *head = lfs->ph.phLfsObjects;
+	ph_lfs_lru_t *obj = head;
+	int ret = 0;
+
+	if (obj == NULL) {
+		return 0;
+	}
+
+	/* Iterate directly, ph_lfs_getLRU() would reorder the list */
+	do {
+		if (obj->extrasType == EXTRAS_TYPE_FILE) {
+			int err = ph_lfs_file_rawsync(lfs, (lfs_file_t *)obj->extras);
+			if ((err != 0) && (ret == 0)) {
+				ret = err;
+			}
+		}
+		obj = obj->next;
+	} while (obj != head);
+
+	return ret;
+}
+
+
 int ph_lfs_truncate(lfs_t *lfs, id_t phId, size_t size)
 {
 	ph_lfs_lru_t *obj;
