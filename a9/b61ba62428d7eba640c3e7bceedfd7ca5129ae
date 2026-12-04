@@ -1,0 +1,21 @@
+jffs2/phoenix-rtos/mtd.h
+  s_aefb43ae6c4ab5::t_1413c77ad576fd 31-41
+jffs2/scan.c
+  s_aefb43ae6c4ab5::t_89b1b9152a35f6 463-467,471,485
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a9b61ba62428d7eba640c3e7bceedfd7ca5129ae",
+  "prompts": {},
+  "sessions": {
+    "s_aefb43ae6c4ab5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "47024dd1-9607-45d7-a8d8-bac9bdaa5945",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Marek Białowąs <marek.bialowas@phoenix-rtos.com>"
+    }
+  }
+}
