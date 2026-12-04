@@ -5,6 +5,7 @@
 #
 
 NAME := libmeterfs
+LICENSE := BSD-3-Clause
 LOCAL_PATH := $(call my-dir)
 SRCS := $(wildcard $(LOCAL_PATH)*.c)
 LOCAL_HEADERS := meterfs.h

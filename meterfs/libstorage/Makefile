@@ -7,6 +7,7 @@
 ifneq ($(TARGET), host-generic-pc)
 
 NAME := libmeterfs-storage
+LICENSE := BSD-3-Clause
 LOCAL_SRCS := meterfs_storage.c
 LOCAL_HEADERS := meterfs_storage.h
 DEPS := libmeterfs
