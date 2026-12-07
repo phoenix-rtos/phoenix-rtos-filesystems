@@ -822,8 +822,14 @@ static int libjffs2_open(void *info, oid_t *oid)
 		return -EINVAL;
 	}
 
-	if (oid->id)
-		jffs2_iget(p->sb, oid->id);
+	if (!oid->id) {
+		return -EINVAL;
+	}
+
+	struct inode *inode = jffs2_iget(p->sb, oid->id);
+	if (IS_ERR(inode)) {
+		return PTR_ERR(inode);
+	}
 
 	return EOK;
 }
