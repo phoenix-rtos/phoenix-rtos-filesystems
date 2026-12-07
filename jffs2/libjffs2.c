@@ -1170,6 +1170,7 @@ const static storage_fsops_t fsOps = {
 int libjffs2_mount(storage_t *strg, storage_fs_t *fs, const char *data, unsigned long mode, oid_t *root)
 {
 	jffs2_partition_t *part;
+	int err;
 
 	if ((strg == NULL) || (strg->dev == NULL) || (strg->dev->mtd == NULL) || (fs == NULL))
 		return -EINVAL;
@@ -1189,12 +1190,17 @@ int libjffs2_mount(storage_t *strg, storage_fs_t *fs, const char *data, unsigned
 	fs->info = part;
 	fs->ops = &fsOps;
 
+	err = object_init(part);
+	if (err < 0) {
+		free(part);
+		return err;
+	}
+
 	if (jffs2_common.fs == NULL) {
 		init_jffs2_fs();
 		beginthread(delayed_work_starter, 4, malloc(0x2000), 0x2000, system_long_wq);
 	}
 
-	object_init(part);
 	dev_init(&part->devs);
 
 	/* TODO: stop delayed_work_starter */

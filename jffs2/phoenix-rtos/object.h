@@ -38,7 +38,7 @@ void object_put(void *part, unsigned int id);
 void object_done(void *part);
 
 
-void object_init(void *part);
+int object_init(void *part);
 
 
 #endif /* _OS_PHOENIX_OBJECT_H_ */
