@@ -59,12 +59,11 @@ static jffs2_object_t *_object_create(void *part, struct inode *inode)
 	jffs2_object_t *r, *o;
 	jffs2_objects_t *jffs2_objects = ((jffs2_partition_t *)part)->objects;
 
-	r = malloc(sizeof(jffs2_object_t));
+	r = calloc(1, sizeof(jffs2_object_t));
 	if (r == NULL) {
-		printf("jffs2: End of memory - this is very bad\n");
+		printf("jffs2: out of memory\n");
 		return NULL;
 	}
-	memset(r, 0, sizeof(jffs2_object_t));
 	r->oid.id = inode->i_ino;
 	r->inode = inode;
 	INIT_LIST_HEAD(&r->list);
@@ -211,8 +210,7 @@ void object_done(void *part)
 
 void object_init(void *part)
 {
-	jffs2_objects_t *jffs2_objects = malloc(sizeof(jffs2_objects_t));
-	memset(jffs2_objects, 0, sizeof(jffs2_objects_t));
+	jffs2_objects_t *jffs2_objects = calloc(1, sizeof(jffs2_objects_t));
 
 	lib_rbInit(&jffs2_objects->tree, object_cmp, NULL);
 	mutexCreate(&jffs2_objects->lock);

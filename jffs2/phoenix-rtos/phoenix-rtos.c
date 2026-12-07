@@ -196,22 +196,12 @@ void kfree(void *ptr)
 
 void *kzalloc(int len, int flag)
 {
-	void *ptr = malloc(len);
-
-	if (ptr != NULL)
-		memset(ptr, 0, len);
-
-	return ptr;
+	return calloc(1, len);
 }
 
 void *kcalloc(size_t n, size_t size, gfp_t flags)
 {
-	void *ptr = malloc(n * size);
-
-	if (ptr != NULL)
-		memset(ptr, 0, n * size);
-
-	return ptr;
+	return calloc(n, size);
 }
 
 void *vmalloc(unsigned long size)
@@ -221,12 +211,7 @@ void *vmalloc(unsigned long size)
 
 void *vzalloc(unsigned long size)
 {
-	void *ptr = malloc(size);
-
-	if (ptr != NULL)
-		memset(ptr, 0, size);
-
-	return ptr;
+	return calloc(1, size);
 }
 
 void kvfree(const void *addr)
