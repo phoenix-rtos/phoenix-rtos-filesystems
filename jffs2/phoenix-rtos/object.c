@@ -208,13 +208,18 @@ void object_done(void *part)
 }
 
 
-void object_init(void *part)
+int object_init(void *part)
 {
 	jffs2_objects_t *jffs2_objects = calloc(1, sizeof(jffs2_objects_t));
+	if (jffs2_objects == NULL) {
+		return -ENOMEM;
+	}
 
 	lib_rbInit(&jffs2_objects->tree, object_cmp, NULL);
 	mutexCreate(&jffs2_objects->lock);
 	INIT_LIST_HEAD(&jffs2_objects->lru_list);
 
 	((jffs2_partition_t *)part)->objects = jffs2_objects;
+
+	return EOK;
 }
