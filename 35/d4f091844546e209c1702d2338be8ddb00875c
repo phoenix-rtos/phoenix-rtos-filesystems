@@ -1,0 +1,21 @@
+jffs2/phoenix-rtos/fs.c
+  s_aefb43ae6c4ab5::t_e1b65328b7f2c1 62-64
+jffs2/phoenix-rtos/slab.c
+  s_aefb43ae6c4ab5::t_e1b65328b7f2c1 57,59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "35d4f091844546e209c1702d2338be8ddb00875c",
+  "prompts": {},
+  "sessions": {
+    "s_aefb43ae6c4ab5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "47024dd1-9607-45d7-a8d8-bac9bdaa5945",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Marek Białowąs <marek.bialowas@phoenix-rtos.com>"
+    }
+  }
+}
