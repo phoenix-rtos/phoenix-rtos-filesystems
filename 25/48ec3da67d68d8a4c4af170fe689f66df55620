@@ -1,0 +1,37 @@
+jffs2/.clang-format
+  s_83e9d671be5755::t_06de65116c6c73 1-3
+jffs2/phoenix-rtos/.clang-format
+  s_83e9d671be5755::t_6ec5ae0c5f186d 1-3
+jffs2/gc.c
+  s_aefb43ae6c4ab5::t_fb9bd25492f30f 43
+jffs2/jffs2_fs_sb.h
+  s_aefb43ae6c4ab5::t_d048f6c44d7529 91-94
+jffs2/nodemgmt.c
+  s_aefb43ae6c4ab5::t_7ff6ba538d024b 703
+jffs2/wbuf.c
+  s_aefb43ae6c4ab5::t_1144a461bb38f7 115
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2548ec3da67d68d8a4c4af170fe689f66df55620",
+  "prompts": {},
+  "sessions": {
+    "s_83e9d671be5755": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9b7f336b-eb76-453e-af60-f321df23324c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Marek Białowąs <marek.bialowas@phoenix-rtos.com>"
+    },
+    "s_aefb43ae6c4ab5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "47024dd1-9607-45d7-a8d8-bac9bdaa5945",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Marek Białowąs <marek.bialowas@phoenix-rtos.com>"
+    }
+  }
+}
