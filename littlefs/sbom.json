@@ -1,0 +1,62 @@
+{
+	"bomFormat": "CycloneDX",
+	"specVersion": "1.6",
+	"version": 1,
+	"components": [
+		{
+			"type": "library",
+			"bom-ref": "littlefs",
+			"name": "littlefs",
+			"description": "Fail-safe filesystem for microcontrollers",
+			"supplier": {
+				"name": "The littlefs authors (Arm Limited)",
+				"url": [
+					"https://github.com/littlefs-project/littlefs"
+				]
+			},
+			"licenses": [
+				{
+					"license": {
+						"id": "BSD-3-Clause"
+					}
+				}
+			],
+			"evidence": {
+				"occurrences": [
+					{
+						"location": "lfs.c"
+					},
+					{
+						"location": "lfs.h"
+					},
+					{
+						"location": "lfs_bd.c"
+					},
+					{
+						"location": "lfs_bd.h"
+					},
+					{
+						"location": "lfs_internal.h"
+					},
+					{
+						"location": "lfs_util.c"
+					},
+					{
+						"location": "lfs_util.h"
+					}
+				]
+			},
+			"pedigree": {
+				"ancestors": [
+					{
+						"type": "library",
+						"name": "littlefs",
+						"version": "v2.8.1",
+						"purl": "pkg:github/littlefs-project/littlefs@v2.8.1"
+					}
+				],
+				"notes": "Rearranged for porting: block device access split into lfs_bd.c, internal definitions into lfs_internal.h. Migration from littlefs v1 removed, error handling of lfs_fs_rawgrow() changed, scan for the maximum ID added at mount."
+			}
+		}
+	]
+}
