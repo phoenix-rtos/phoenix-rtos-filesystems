@@ -1027,8 +1027,8 @@ static int meterfs_writeRecord(file_t *f, const void *buff, size_t bufflen, mete
 
 	/* Check if we have to erase sector to write new data */
 	if (!f->earlyErased) {
-		if (offset == 0 || (offset / ctx->sectorsz) != ((offset + f->header.recordsz + sizeof(entry_t)) / ctx->sectorsz)) {
-			stat = ctx->eraseSector(ctx->devCtx, ctx->offset + (f->header.sector * ctx->sectorsz) + (offset + f->header.recordsz + sizeof(entry_t)));
+		if (((offset % ctx->sectorsz) == 0) || ((offset / ctx->sectorsz) != ((offset + f->header.recordsz + sizeof(entry_t) - 1) / ctx->sectorsz))) {
+			stat = ctx->eraseSector(ctx->devCtx, ctx->offset + (f->header.sector * ctx->sectorsz) + (offset + f->header.recordsz + sizeof(entry_t) - 1));
 			if (stat < 0) {
 				meterfs_powerCtrl(0, ctx);
 				free(tdata);
@@ -1086,8 +1086,8 @@ static int meterfs_writeRecord(file_t *f, const void *buff, size_t bufflen, mete
 		}
 
 		/* Check if we have to erase sector to write new data */
-		if (offset == 0 || (offset / ctx->sectorsz) != ((offset + f->header.recordsz + sizeof(entry_t)) / ctx->sectorsz)) {
-			stat = ctx->eraseSector(ctx->devCtx, ctx->offset + (f->header.sector * ctx->sectorsz) + (offset + f->header.recordsz + sizeof(entry_t)));
+		if (((offset % ctx->sectorsz) == 0) || ((offset / ctx->sectorsz) != ((offset + f->header.recordsz + sizeof(entry_t) - 1) / ctx->sectorsz))) {
+			stat = ctx->eraseSector(ctx->devCtx, ctx->offset + (f->header.sector * ctx->sectorsz) + (offset + f->header.recordsz + sizeof(entry_t) - 1));
 			if (stat == 0) {
 				f->earlyErased = true;
 			}
