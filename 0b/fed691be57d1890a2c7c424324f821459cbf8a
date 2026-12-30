@@ -1,0 +1,22 @@
+jffs2/phoenix-rtos.h
+  s_c3daa6f074f868::t_13ef610a20af6f 161-165
+jffs2/phoenix-rtos/phoenix-rtos.c
+  s_c3daa6f074f868::t_71760c6322a36e 16-17
+  s_c3daa6f074f868::t_ed08b5eb530d52 123-132
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0bfed691be57d1890a2c7c424324f821459cbf8a",
+  "prompts": {},
+  "sessions": {
+    "s_c3daa6f074f868": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8ac08a4e-2ba9-45a6-9183-96035fb5a559",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Marek Białowąs <marek.bialowas@phoenix-rtos.com>"
+    }
+  }
+}
