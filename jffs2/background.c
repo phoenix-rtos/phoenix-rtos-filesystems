@@ -102,6 +102,8 @@ static void jffs2_garbage_collect_thread(void *_c)
 			mutexLock(c->erase_wait.lock);
 			condWait(c->erase_wait.cond, c->erase_wait.lock, 1000000);
 			mutexUnlock(c->erase_wait.lock);
+			/* Phoenix-RTOS: the wait also times out, don't rewrite the flash unless there is a reason */
+			continue;
 		} else {
 			spin_unlock(&c->erase_completion_lock);
 		}
