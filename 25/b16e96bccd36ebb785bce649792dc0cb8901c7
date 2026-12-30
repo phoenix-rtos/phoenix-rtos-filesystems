@@ -1,0 +1,14 @@
+jffs2/wbuf.c
+  h_edab809c32d497 1011-1012
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "25b16e96bccd36ebb785bce649792dc0cb8901c7",
+  "prompts": {},
+  "humans": {
+    "h_edab809c32d497": {
+      "author": "Marek Białowąs <marek.bialowas@phoenix-rtos.com>"
+    }
+  }
+}
