@@ -1,0 +1,21 @@
+jffs2/scan.c
+  s_aefb43ae6c4ab5::t_e1b65328b7f2c1 465-466,482-483
+  s_aefb43ae6c4ab5::t_b4297ac48f512c 470-472,481,484-496
+  s_aefb43ae6c4ab5::t_33de8c7b91adb5 497
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e15fe7f3dd5701b1b932a76bb93c71152b0a8d30",
+  "prompts": {},
+  "sessions": {
+    "s_aefb43ae6c4ab5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "47024dd1-9607-45d7-a8d8-bac9bdaa5945",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Marek Białowąs <marek.bialowas@phoenix-rtos.com>"
+    }
+  }
+}
