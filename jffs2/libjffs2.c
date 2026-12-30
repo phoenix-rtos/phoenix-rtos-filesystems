@@ -1196,8 +1196,15 @@ int libjffs2_mount(storage_t *strg, storage_fs_t *fs, const char *data, unsigned
 	fs->info = part;
 	fs->ops = &fsOps;
 
+	err = condCreate(&part->gc_cond);
+	if (err < 0) {
+		free(part);
+		return err;
+	}
+
 	err = object_init(part);
 	if (err < 0) {
+		resourceDestroy(part->gc_cond);
 		free(part);
 		return err;
 	}
@@ -1212,6 +1219,7 @@ int libjffs2_mount(storage_t *strg, storage_fs_t *fs, const char *data, unsigned
 	/* TODO: stop delayed_work_starter */
 	if (jffs2_common.fs->mount(jffs2_common.fs, 0, "jffs2", part) == NULL) {
 		printf("jffs2: Failed to mount partition.\n");
+		resourceDestroy(part->gc_cond);
 		free(part);
 		return -EIO;
 	}
@@ -1238,6 +1246,7 @@ int libjffs2_umount(storage_fs_t *fs)
 	/* Destroy in-memory objects */
 	dev_done(part->devs);
 	object_done(part);
+	resourceDestroy(part->gc_cond);
 	free(part);
 
 	/* No need to destroy jffs2_common and call exit_jffs2_fs() on last unmounted jffs2 partition */

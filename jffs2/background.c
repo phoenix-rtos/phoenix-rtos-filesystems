@@ -21,9 +21,11 @@ static void jffs2_garbage_collect_thread(void *);
 
 void jffs2_garbage_collect_trigger(struct jffs2_sb_info *c)
 {
+	jffs2_partition_t *part = (jffs2_partition_t *)(OFNI_BS_2SFFJ(c)->s_part);
+
 	assert_spin_locked(&c->erase_completion_lock);
 	if (c->gc_task && jffs2_thread_should_wake(c)) {
-		condSignal(c->erase_wait.cond);
+		condSignal(part->gc_cond);
 	}
 }
 
@@ -62,7 +64,7 @@ void jffs2_stop_garbage_collect_thread(struct jffs2_sb_info *c)
 	if (c->gc_task) {
 		jffs2_dbg(1, "Killing GC task %d\n", c->gc_task->pid);
 		part->stop_gc = 1;
-		condSignal(c->erase_wait.cond);
+		condSignal(part->gc_cond);
 		wait = 1;
 	}
 	spin_unlock(&c->erase_completion_lock);
@@ -94,19 +96,13 @@ static void jffs2_garbage_collect_thread(void *_c)
 		sigprocmask(SIG_UNBLOCK, &hupmask, NULL);
 	again:
 		spin_lock(&c->erase_completion_lock);
-		stop_gc = part->stop_gc;
-		if (!stop_gc && !jffs2_thread_should_wake(c)) {
-			set_current_state (TASK_INTERRUPTIBLE);
-			spin_unlock(&c->erase_completion_lock);
+		/* Phoenix-RTOS: the lock is released only by the wait, so no jffs2_garbage_collect_trigger() can be missed */
+		while (!part->stop_gc && !jffs2_thread_should_wake(c)) {
 			jffs2_dbg(1, "%s(): sleeping...\n", __func__);
-			mutexLock(c->erase_wait.lock);
-			condWait(c->erase_wait.cond, c->erase_wait.lock, 1000000);
-			mutexUnlock(c->erase_wait.lock);
-			/* Phoenix-RTOS: the wait also times out, don't rewrite the flash unless there is a reason */
-			continue;
-		} else {
-			spin_unlock(&c->erase_completion_lock);
+			condWait(part->gc_cond, c->erase_completion_lock, 0);
 		}
+		stop_gc = part->stop_gc;
+		spin_unlock(&c->erase_completion_lock);
 
 		if (stop_gc) {
 			goto die;
