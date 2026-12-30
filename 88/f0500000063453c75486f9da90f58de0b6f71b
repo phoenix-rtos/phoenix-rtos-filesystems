@@ -1,0 +1,19 @@
+jffs2/libjffs2.c
+  s_c3daa6f074f868::t_3db308d3afa2d7 1053-1058
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "88f0500000063453c75486f9da90f58de0b6f71b",
+  "prompts": {},
+  "sessions": {
+    "s_c3daa6f074f868": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8ac08a4e-2ba9-45a6-9183-96035fb5a559",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Marek Białowąs <marek.bialowas@phoenix-rtos.com>"
+    }
+  }
+}
