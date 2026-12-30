@@ -1,0 +1,28 @@
+jffs2/super.c
+  s_aefb43ae6c4ab5::t_76eab784fb9c92 285
+jffs2/phoenix-rtos/mtd.c
+  s_aefb43ae6c4ab5::t_76eab784fb9c92 94
+jffs2/gc.c
+  s_aefb43ae6c4ab5::t_76eab784fb9c92 226-227,240,369-370,372,433
+jffs2/readinode.c
+  s_aefb43ae6c4ab5::t_54a04f43f3701f 1346
+  s_aefb43ae6c4ab5::t_76eab784fb9c92 1344-1345,1347-1348
+jffs2/jffs2_fs_sb.h
+  s_aefb43ae6c4ab5::t_76eab784fb9c92 109-110
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "267d0225c6115c63fb8506caa22d94f3c800319d",
+  "prompts": {},
+  "sessions": {
+    "s_aefb43ae6c4ab5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "47024dd1-9607-45d7-a8d8-bac9bdaa5945",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Marek Białowąs <marek.bialowas@phoenix-rtos.com>"
+    }
+  }
+}
