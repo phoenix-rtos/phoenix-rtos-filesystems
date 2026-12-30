@@ -1050,6 +1050,12 @@ static ssize_t libjffs2_write(void *info, oid_t *oid, off_t *offs, const void *d
 		*offs = inode->i_size;
 	}
 
+	if (*offs < 0) {
+		inode_unlock(inode);
+		iput(inode);
+		return -EINVAL;
+	}
+
 	if (len == 0U) {
 		inode_unlock(inode);
 		iput(inode);
