@@ -1008,7 +1008,8 @@ exit:
 	return ret;
 }
 
-#define NR_OOB_SCAN_PAGES 4
+/* Phoenix-RTOS: was 4, jffs2 writes the OOB of the first page only and each page is a NAND operation */
+#define NR_OOB_SCAN_PAGES 1
 
 /* For historical reasons we use only 8 bytes for OOB clean marker */
 #define OOB_CM_SIZE 8
