@@ -1050,6 +1050,19 @@ static ssize_t libjffs2_write(void *info, oid_t *oid, off_t *offs, const void *d
 		*offs = inode->i_size;
 	}
 
+	if (len == 0U) {
+		inode_unlock(inode);
+		iput(inode);
+		return 0;
+	}
+
+	/* File size and node offsets are 32-bit */
+	if ((*offs > INT32_MAX) || (len > (size_t)(INT32_MAX - *offs))) {
+		inode_unlock(inode);
+		iput(inode);
+		return -EFBIG;
+	}
+
 	ri = jffs2_alloc_raw_inode();
 
 	if (ri == NULL) {
