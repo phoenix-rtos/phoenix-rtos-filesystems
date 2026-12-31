@@ -429,6 +429,7 @@ typedef struct _jffs2_partition_t {
 	int flags;
 	int root;
 	int stop_gc;
+	handle_t gc_cond; /* wakes the GC thread up, used with erase_completion_lock */
 	storage_t *strg;
 
 	struct super_block *sb;
